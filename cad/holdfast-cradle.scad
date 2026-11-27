@@ -53,7 +53,7 @@ front_lip_height = 12; // [0:1:150]
 corner_radius = 4; // [0:0.5:12]
 // Radius of the top edges seen from the side (mm)
 edge_radius = 1.5; // [0:0.25:4]
-// Fillet where the floor meets the walls inside the pocket. Stiffens the back joint (mm)
+// 45 degree fillet where the floor meets the walls inside the pocket. Stiffens the back joint and prints with no overhang (mm)
 inner_fillet = 2; // [0:0.5:6]
 
 /* [Mounting] */
@@ -67,7 +67,7 @@ screw_shank = 4.0; // [2.5:0.1:6]
 screw_head = 8.5; // [5:0.1:12]
 // How far the keyhole slot runs up from the head hole (mm)
 keyhole_travel = 8; // [4:0.5:20]
-// Height of the screw holes' centre, measured from the bed (mm). 0 = automatic (midway up the plate, above the side walls when there is room)
+// Height of the screw holes' centre above the bed. 0 = automatic: midway up the plate, above the side walls when there is room (mm)
 hole_height = 0; // [0:1:240]
 // Smallest distance from a screw hole centre to the plate's side edge (mm)
 hole_edge_margin = 14; // [8:1:60]
@@ -245,10 +245,11 @@ module body_blank() {
     }
 }
 
-// Device pocket, with an optional fillet along the floor. The fillet is
-// made by cutting a pocket that is narrower at the floor and full width
-// from inner_fillet up: a 45 degree chamfer, which prints without
-// supports on the inside of the walls (a round fillet is no stronger).
+// Device pocket, with a fillet along the floor. The fillet is made by
+// cutting a pocket that is narrower at the floor and full width from
+// inner_fillet up: a 45 degree fillet, which prints without supports
+// on the inside of the walls, where a round one would start with a
+// flat overhang.
 module pocket() {
     pr = max(min(corner_radius - wall, 3), 0.5);
     f = inner_fillet;

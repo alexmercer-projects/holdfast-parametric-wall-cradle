@@ -141,6 +141,21 @@ def main():
         result.append(info)
     json.dump(result, open(out_path, "w"), indent=2)
     print(f"wrote {os.path.relpath(out_path, ROOT)}")
+    web_images()
+    import params
+    params.main()
+
+
+def web_images():
+    """Smaller WebP copies of the renders for the demo page."""
+    from PIL import Image
+    src = os.path.join(ROOT, "renders")
+    dst = os.path.join(src, "web")
+    os.makedirs(dst, exist_ok=True)
+    for f in sorted(os.listdir(src)):
+        if f.endswith(".png"):
+            im = Image.open(os.path.join(src, f)).convert("RGB").resize((1200, 900), Image.LANCZOS)
+            im.save(os.path.join(dst, f[:-4] + ".webp"), "WEBP", quality=84, method=6)
 
 
 if __name__ == "__main__":
