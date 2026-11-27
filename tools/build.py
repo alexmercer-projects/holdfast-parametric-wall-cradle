@@ -117,6 +117,7 @@ def build(name, params):
         "stl": f"stl/holdfast-{name}.stl",
         "renders": {v: f"renders/holdfast-{name}-{v}.png" for v in VIEWS},
         "outer_mm": outer,
+        "stl_bytes": os.path.getsize(stl),
         "hole_z_mm": float(hole_line.group(1)),
         "params": {k: num(v) for k, v in params.items()},
         "check": report,

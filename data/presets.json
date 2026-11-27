@@ -15,6 +15,7 @@
       61.0,
       62.0
     ],
+    "stl_bytes": 210584,
     "hole_z_mm": 32.5,
     "params": {
       "device_width": 290.0,
@@ -84,6 +85,7 @@
       55.5,
       110.0
     ],
+    "stl_bytes": 259284,
     "hole_z_mm": 86.6,
     "params": {
       "device_width": 190.0,
@@ -153,6 +155,7 @@
       37.8,
       34.0
     ],
+    "stl_bytes": 33084,
     "hole_z_mm": 18.2,
     "params": {
       "device_width": 105.0,
@@ -222,6 +225,7 @@
       42.4,
       105.0
     ],
+    "stl_bytes": 360484,
     "hole_z_mm": 90.0,
     "params": {
       "device_width": 150.0,
